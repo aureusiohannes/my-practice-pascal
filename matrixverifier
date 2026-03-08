@@ -1,0 +1,48 @@
+program verificadordeMatrizes;
+
+var
+  n : integer;
+  matriz : array[1..20, 1..20] of integer;
+  i : integer;
+  j : integer;
+  somaDiagonalPrincipal : integer;
+  linhas : integer;
+  colunas : integer;
+
+begin
+  writeln('Digite um numero de 1 a 20.');
+  readln(n);
+
+  if (n < 1) or (n > 20) then
+  begin
+    writeln('Numero invalido.');
+    exit;
+  end;
+
+  for i := 1 to n do
+    for j := 1 to n do
+    begin
+      matriz[i,j] := n * i * j;
+    end;
+
+  for i := 1 to n do
+    for j := 1 to n do
+    begin
+      writeln(matriz[i,j]);
+    end;
+
+  somaDiagonalPrincipal := 0;
+
+  for linhas := 1 to n do
+    for colunas := 1 to n do
+    begin
+      if linhas = colunas then
+      begin
+        somaDiagonalPrincipal :=
+          somaDiagonalPrincipal + matriz[linhas, colunas];
+      end;
+    end;
+
+  writeln('A soma da sua diagonal principal é: ', somaDiagonalPrincipal);
+  readln;
+end.
